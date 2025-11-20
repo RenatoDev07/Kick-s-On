@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kick's ON - Market Place</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="assets/pix.css">
+</head>
+<body>
+  <header>
+    <h1>Kick's ON - Market Place</h1>
+    <p>O seu marketplace de tênis esportivos premium — performance, conforto e estilo.</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="product.html">Produtos</a></li>
+      <li><a href="sobrenovo.html">Sobre</a></li>
+      <li><a href="contatos_v2.html">Contato</a></li>
+      <li style="margin-left:1rem"><a href="#" id="cartLink">Carrinho (<span id="cartCount">0</span>)</a></li>
+      <li><a href="trocas.html">Trocas</a></li>
+  <li><a href="pagamentos.html">Formas de Pagamento</a></li>
+  <li><a href="quem-somos.html">Quem Somos</a></li>
+</ul>
+  </nav>
+
+  <div class="container" id="produtos">
+    <h2>Tênis Esportivos — Coleção Completa</h2>
+
+    <div class="controls">
+      <div class="filters" id="filters"></div>
+
+      <div style="display:flex;gap:0.75rem;align-items:center;">
+        <input class="search" id="search" placeholder="Buscar por modelo ou característica..." />
+        <select id="sort" class="sort">
+          <option value="default">Ordenar: Relevância</option>
+          <option value="price-asc">Preço: baixo → alto</option>
+          <option value="price-desc">Preço: alto → baixo</option>
+          <option value="name-asc">Nome: A → Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+
+    <div id="noResults" class="no-results" style="display:none;">Nenhum produto encontrado.</div>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Kick's ON - Market Place. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="./scripts.js"></script>
+    <script src="assets/pix.js"></script>
+    <button class="pix-btn" title="Pagar com PIX">💸 Comprar com PIX</button>
+
+<!-- PIX modal injected by assistant -->
+<link rel="stylesheet" href="assets/pix.css">
+<div class="pix-modal-backdrop" aria-hidden="true">
+  <div class="pix-modal" role="dialog" aria-modal="true">
+    <div class="close" onclick="closePixModal()">✕</div>
+    <div class="title">Pagar com PIX</div>
+    <div class="subtitle">Escaneie o QR Code abaixo pelo seu app bancário</div>
+    <img src="assets/pix-qr-demo.png" alt="QR Code PIX - demo">
+    <div style="font-size:13px;color:#333;margin-top:8px;">PIX (chave demo): <strong>demo@pix.example</strong></div>
+  </div>
+</div>
+<script src="assets/pix.js"></script>
+<!-- End PIX modal -->
+
+</body>
+</html>

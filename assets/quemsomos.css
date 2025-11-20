@@ -1,0 +1,4 @@
+/* quemsomos.css - estilos para 'Quem Somos' */
+.container{ max-width:900px; margin:24px auto; padding:18px; font-family:Poppins, system-ui, sans-serif; }
+.container h1{ font-size:32px; margin-bottom:8px; }
+.container p{ color:#222; }

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — Kick's ON (front-end)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="assets/pix.css">
+</head>
+<body>
+<nav><ul>
+  <li><a href="index.html">Início</a></li>
+  <li><a href="produtos.html">Produtos</a></li>
+  <li><a href="trocas.html">Trocas</a></li>
+  <li><a href="pagamentos.html">Formas de Pagamento</a></li>
+  <li><a href="quem-somos.html">Quem Somos</a></li>
+</ul></nav>
+
+  <header><h1>Admin rápido — Kick's ON</h1></header>
+  <div class="container">
+    <h2>Editar catálogo (front-end somente)</h2>
+    <p>Aqui você pode editar produtos localmente; as mudanças são salvas no <code>localStorage</code> do navegador.</p>
+    <div id="adminArea"></div>
+  </div>
+  <script src="./scripts.js"></script>
+  <script>
+    (function(){
+      const PRODUCTS = window.__KICKS_PRODUCTS || [];
+      const area = document.getElementById('adminArea');
+      if(!PRODUCTS.length){ area.innerHTML = '<p>Sem produtos.</p>'; return; }
+      const list = PRODUCTS.map(p=>`
+        <div style="background:white;padding:0.8rem;border-radius:8px;margin-bottom:0.6rem;box-shadow:0 2px 6px rgba(0,0,0,0.04)">
+          <strong>${p.name}</strong> — <em>${p.brand}</em><br>
+          Preço: <input data-id="${p.id}" class="price-edit" value="${p.price}"> &nbsp;
+          <button data-id="${p.id}" class="save-btn">Salvar</button>
+        </div>
+      `).join('');
+      area.innerHTML = list;
+      document.querySelectorAll('.save-btn').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const id = btn.dataset.id;
+          const input = document.querySelector('.price-edit[data-id="'+id+'"]');
+          const val = parseFloat(input.value)||0;
+          const prod = PRODUCTS.find(x=>x.id===id);
+          if(prod){ prod.price = val; localStorage.setItem('kicks_admin_products', JSON.stringify(PRODUCTS)); alert('Salvo localmente. Recarregue index para ver alterações.'); }
+        });
+      });
+    })();
+  </script>
+    <script src="assets/pix.js"></script>
+    <button class="pix-btn" title="Pagar com PIX">💸 Comprar com PIX</button>
+
+<!-- PIX modal injected by assistant -->
+<link rel="stylesheet" href="assets/pix.css">
+<div class="pix-modal-backdrop" aria-hidden="true">
+  <div class="pix-modal" role="dialog" aria-modal="true">
+    <div class="close" onclick="closePixModal()">✕</div>
+    <div class="title">Pagar com PIX</div>
+    <div class="subtitle">Escaneie o QR Code abaixo pelo seu app bancário</div>
+    <img src="assets/pix-qr-demo.png" alt="QR Code PIX - demo">
+    <div style="font-size:13px;color:#333;margin-top:8px;">PIX (chave demo): <strong>demo@pix.example</strong></div>
+  </div>
+</div>
+<script src="assets/pix.js"></script>
+<!-- End PIX modal -->
+
+</body>
+</html>

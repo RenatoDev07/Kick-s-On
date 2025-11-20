@@ -1,0 +1,4 @@
+/* pagamentos.css - estilos específicos para a página de pagamentos */
+.container { max-width:900px; margin:24px auto; padding:18px; font-family:Poppins, system-ui, sans-serif; line-height:1.5; }
+.pix-btn { display:inline-block; padding:10px 14px; border-radius:10px; background:#0a6; color:white; border:none; cursor:pointer; font-weight:600; }
+.pix-modal img{ max-width:220px; height:auto; display:block; margin:10px auto; }

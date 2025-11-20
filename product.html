@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Produto — Kick's ON</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="assets/pix.css">
+</head>
+<body>
+  <header>
+    <h1>Kick's ON - Market Place</h1>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="#">Produtos</a></li>
+      <li><a href="sobre.html">Sobre</a></li>
+      <li><a href="#">Contato</a></li>
+      <li style="margin-left:1rem"><a href="#" id="cartLink">Carrinho (<span id="cartCount">0</span>)</a></li>
+      <li><a href="trocas.html">Trocas</a></li>
+  <li><a href="pagamentos.html">Formas de Pagamento</a></li>
+  <li><a href="quem-somos.html">Quem Somos</a></li>
+</ul>
+  </nav>
+
+  <div class="container">
+    <div id="productDetail" class="product-detail"></div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Kick's ON - Market Place. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="./scripts.js"></script>
+  <script>
+    (function(){
+      const params = new URLSearchParams(location.search);
+      const id = params.get('id');
+      if (!id) {
+        document.getElementById('productDetail').innerHTML = '<p>Produto não especificado.</p>';
+        return;
+      }
+      const product = window.__KICKS_PRODUCTS && window.__KICKS_PRODUCTS.find(p => p.id === id);
+      if (!product) {
+        document.getElementById('productDetail').innerHTML = '<p>Produto não encontrado.</p>';
+        return;
+      }
+      document.title = product.name + ' — Kick\'s ON';
+      const html = `
+        <div class="product-detail-grid">
+          <div class="gallery">
+            <img src="${product.image}" alt="${product.name}">
+          </div>
+          <div class="detail">
+            <span class="badge-brand">${product.brand}</span>
+            <h2>${product.name}</h2>
+            <p class="price">R$ ${product.price.toFixed(2)}</p>
+            <p>${product.short}</p>
+            <ul>
+              ${product.features.map(f => `<li>${f}</li>`).join('')}
+            </ul>
+            <div style="margin-top:1rem">
+              <label>Quantidade: <input type="number" id="qty" value="1" min="1" style="width:80px;padding:6px;border-radius:6px;border:1px solid #ddd"></label>
+            </div>
+            <div style="margin-top:1rem">
+              <button class="btn" id="addToCartBtn">Adicionar ao Carrinho</button>
+              <a href="index.html" class="btn" style="margin-left:0.5rem;background:#ccc;color:#111">Voltar</a>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('productDetail').innerHTML = html;
+
+      document.getElementById('addToCartBtn').addEventListener('click', () => {
+        const qty = parseInt(document.getElementById('qty').value || '1', 10);
+        addToCart(product.id, qty);
+        alert('Adicionado ao carrinho');
+        updateCartCount();
+      });
+    })();
+  </script>
+    <script src="assets/pix.js"></script>
+    <button class="pix-btn" title="Pagar com PIX">💸 Comprar com PIX</button>
+
+<!-- PIX modal injected by assistant -->
+<link rel="stylesheet" href="assets/pix.css">
+<div class="pix-modal-backdrop" aria-hidden="true">
+  <div class="pix-modal" role="dialog" aria-modal="true">
+    <div class="close" onclick="closePixModal()">✕</div>
+    <div class="title">Pagar com PIX</div>
+    <div class="subtitle">Escaneie o QR Code abaixo pelo seu app bancário</div>
+    <img src="assets/pix-qr-demo.png" alt="QR Code PIX - demo">
+    <div style="font-size:13px;color:#333;margin-top:8px;">PIX (chave demo): <strong>demo@pix.example</strong></div>
+  </div>
+</div>
+<script src="assets/pix.js"></script>
+<!-- End PIX modal -->
+
+</body>
+</html>

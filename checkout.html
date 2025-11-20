@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checkout — Kick's ON</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="assets/pix.css">
+</head>
+<body>
+  <header><h1>Kick's ON - Checkout</h1></header>
+  <nav><ul><li><a href="index.html">Início</a></li>  <li><a href="trocas.html">Trocas</a></li>
+  <li><a href="pagamentos.html">Formas de Pagamento</a></li>
+  <li><a href="quem-somos.html">Quem Somos</a></li>
+</ul></nav>
+  <div class="container">
+    <h2>Revisão do Pedido</h2>
+    <div id="cartArea" class="cart-page"></div>
+  </div>
+  <footer><p>&copy; 2025 Kick's ON - Market Place.</p></footer>
+
+  <script src="./scripts.js"></script>
+  <script>
+    (function(){
+      const cart = getCart();
+      const area = document.getElementById('cartArea');
+      if(!cart.length){
+        area.innerHTML = '<p>Seu carrinho está vazio.</p>';
+        return;
+      }
+      const listHtml = cart.map(item=>`
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.name}">
+          <div style="flex:1">
+            <div style="font-weight:700">${item.name}</div>
+            <div>R$ ${item.price.toFixed(2)} x ${item.qty}</div>
+          </div>
+          <div style="text-align:right">R$ ${(item.price*item.qty).toFixed(2)}</div>
+        </div>
+      `).join('');
+      const subtotal = cart.reduce((s,i)=>s+i.price*i.qty,0);
+      area.innerHTML = `
+        <div>${listHtml}</div>
+        <div class="cart-summary">Subtotal: R$ ${subtotal.toFixed(2)}</div>
+        <h3 style="margin-top:1rem">Dados para envio</h3>
+        <div class="checkout-form">
+          <input placeholder="Nome completo" id="name">
+          <input placeholder="E-mail" id="email">
+          <input placeholder="CPF" id="cpf">
+          <input placeholder="Endereço" id="address">
+          <input placeholder="CEP" id="cep">
+          <div class="checkout-actions">
+            <button class="btn" id="payBtn">Finalizar Pedido (Simulado)</button>
+            <button class="btn" id="clearBtn" style="background:#eee;color:#111">Limpar carrinho</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('clearBtn').addEventListener('click', ()=>{ localStorage.removeItem('kicks_cart'); alert('Carrinho limpo'); location.href='index.html'; });
+      document.getElementById('payBtn').addEventListener('click', ()=>{
+        // Simula finalização
+        const name = document.getElementById('name').value.trim();
+        if(!name){ alert('Preencha seu nome'); return; }
+        localStorage.removeItem('kicks_cart');
+        alert('Pedido simulado concluído. Você receberá um e-mail de confirmação (simulado).');
+        location.href = 'index.html';
+      });
+    })();
+  </script>
+    <script src="assets/pix.js"></script>
+    <button class="pix-btn" title="Pagar com PIX">💸 Comprar com PIX</button>
+
+<!-- PIX modal injected by assistant -->
+<link rel="stylesheet" href="assets/pix.css">
+<div class="pix-modal-backdrop" aria-hidden="true">
+  <div class="pix-modal" role="dialog" aria-modal="true">
+    <div class="close" onclick="closePixModal()">✕</div>
+    <div class="title">Pagar com PIX</div>
+    <div class="subtitle">Escaneie o QR Code abaixo pelo seu app bancário</div>
+    <img src="assets/pix-qr-demo.png" alt="QR Code PIX - demo">
+    <div style="font-size:13px;color:#333;margin-top:8px;">PIX (chave demo): <strong>demo@pix.example</strong></div>
+  </div>
+</div>
+<script src="assets/pix.js"></script>
+<!-- End PIX modal -->
+
+<script src="assets/checkout-cart.js"></script>\n</body>
+</html>
